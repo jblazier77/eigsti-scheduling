@@ -1,6 +1,6 @@
 import {createClient} from '@supabase/supabase-js';
 import {SupabaseSession,validateConfig,type SupabaseConfig} from './supabase.ts';
-import {PRICE_BUCKET,type PriceList,type PriceRow,type PriceHit} from '../domain/pricing.ts';
+import {PRICE_BUCKET,type PriceList,type PriceRow,type RankedPriceHit} from '../domain/pricing.ts';
 import {AppError} from '../domain/access.ts';
 export class PricingSession extends SupabaseSession{
  private storage;private priceOrigin:string;
@@ -8,7 +8,7 @@ export class PricingSession extends SupabaseSession{
  async lists():Promise<PriceList[]>{return this.request('/rest/v1/vendor_price_lists?'+new URLSearchParams({select:'*',order:'created_at.desc,id.desc',limit:'100'}));}
  async list(id:string):Promise<PriceList|null>{return (await this.request('/rest/v1/vendor_price_lists?'+new URLSearchParams({select:'*',id:'eq.'+id,limit:'1'})))[0]??null;}
  async rows(id:string):Promise<PriceRow[]>{const rows:PriceRow[]=[];for(let offset=0;offset<2000;offset+=500){const page:PriceRow[]=await this.request('/rest/v1/vendor_price_items?'+new URLSearchParams({select:'description,sku,comparison,unit,quantity,price,source,confirmed',list_id:'eq.'+id,order:'line_no.asc',limit:'500',offset:String(offset)}));rows.push(...page);if(page.length<500)break;}return rows;}
- async search(q:string):Promise<{items:PriceHit[];total:number}>{return this.request('/rest/v1/rpc/search_vendor_prices',{method:'POST',body:JSON.stringify({p_query:q})});}
+ async search(q:string):Promise<{items:RankedPriceHit[];total:number}>{return this.request('/rest/v1/rpc/search_vendor_prices',{method:'POST',body:JSON.stringify({p_query:q})});}
  async begin(request:string,vendor:string,meta:{catalog:string;effective:string;expires:string|null;notes:string},file:{name:string;mime:string;size:number}):Promise<{id:string}>{return this.request('/rest/v1/rpc/begin_vendor_price_list',{method:'POST',body:JSON.stringify({p_request:request,p_vendor:vendor,p_catalog:meta.catalog,p_effective:meta.effective,p_expires:meta.expires,p_notes:meta.notes,p_filename:file.name,p_mime:file.mime,p_bytes:file.size})});}
  async finish(id:string):Promise<PriceList>{return this.request('/rest/v1/rpc/finish_vendor_price_list',{method:'POST',body:JSON.stringify({p_id:id})});}
  async save(id:string,request:string,version:number,rows:PriceRow[],publish:boolean):Promise<{id:string;version:number;published:boolean}>{return this.request('/rest/v1/rpc/save_vendor_price_rows',{method:'POST',body:JSON.stringify({p_id:id,p_request:request,p_version:version,p_rows:rows,p_publish:publish})});}

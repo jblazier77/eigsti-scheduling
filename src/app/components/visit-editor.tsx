@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 import { useActionState, useEffect, useState } from 'react';
 import { saveVisitAction, type VisitState } from '../visit-actions';
 import { companyToday, visitPatch, type Visit, type VisitValues } from '../../domain/visits.ts';
@@ -42,7 +43,7 @@ function VisitForm({ visit, work, leads, pm, actorId, requestId: initialId, rese
       <label>Helpers needed<input name="required_helpers" type="number" min="0" max="20" required value={values.required_helpers} onChange={e => field('required_helpers', Number(e.target.value))} /></label>
     </fieldset>
     <p className="muted">Central time. Weekdays, 7:00 AM–3:30 PM; multi-day work skips weekends. No time set allows several jobs on the same day. Optional time blocks reserve named people for tentative and confirmed plans.</p>
-    {state.message && <p role="status" className="form-message">{state.message}</p>}
+    {saveFeedback({dirty,confirmed:!!state.visit,pending,uncertain:state.uncertain,message:state.message})}
     <div className="two-actions"><button className="button primary" aria-busy={pending} disabled={pending || !dirty || !workId || visit?.state !== undefined && visit.state !== 'planned'}>{pending ? 'Saving...' : state.uncertain ? 'Retry same save' : 'Save work'}</button><button className="button" type="button" disabled={pending} onClick={() => { if (!state.uncertain || window.confirm('The save may have completed. Discard this draft?')) reset(); }}>Cancel</button></div>
   </form>;
 }

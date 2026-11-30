@@ -10,7 +10,7 @@ const require=createRequire(import.meta.url),swc=require('next/dist/build/swc');
 function components(){
  const exports={},source=swc.transformSync(readFileSync(new URL('../src/app/components/classification-editor.tsx',import.meta.url),'utf8'),{filename:'classification-editor.tsx',jsc:{parser:{syntax:'typescript',tsx:true},target:'es2022',transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}}).code;
  const deps={'../../domain/job-classification.ts':classification,'../classification-actions':{},'./job-markers':{WorkIcon:()=>createElement('span',{'aria-hidden':true},'icon'),JobMarkers:({value})=>createElement('span',null,value.trades.join(','))}};
- runInNewContext(source,{exports,require:name=>deps[name]??require(name)});return exports;
+ runInNewContext(source,{exports,require:name=>deps[name]??(name.endsWith('/save-feedback')?require('../src/app/components/save-feedback.ts'):require(name))});return exports;
 }
 test('every project scope remains visible as a pressed-state button, with no checkbox selector',()=>{
  const {ClassificationFields}=components(),value={...classification.emptyClassification,whole_house:true,trades:['plumbing']};

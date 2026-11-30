@@ -11,6 +11,9 @@ export const trades = [
   { id: 'general', label: 'General repairs / punch list' }
 ] as const;
 export type Trade = typeof trades[number]['id'];
+export function defaultWorkName(scopes:readonly Trade[]=[]):string {
+  return trades.filter(trade=>scopes.includes(trade.id)).map(trade=>trade.label).join(', ')||'General work';
+}
 export type JobClassification = { rain_day: boolean; filler: boolean; whole_house: boolean; trades: Trade[] };
 export const emptyClassification: JobClassification = { rain_day: false, filler: false, whole_house: false, trades: [] };
 export function validTrades(value: unknown): Trade[] {

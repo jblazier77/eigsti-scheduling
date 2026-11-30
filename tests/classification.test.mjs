@@ -23,7 +23,7 @@ test('directory requires only a name; trades do not require a project or appoint
 test('job discovery sends filters before pagination and preserves ownership restrictions',async()=>{
  const calls=[],gateway={listJobs:async q=>{calls.push(q);return[];}};
  await listJobs({id,active:true,roles:['pm']},{kind:'both',offset:'50'},gateway);
- assert.deepEqual(calls[0],{responsiblePm:id,limit:50,offset:50,rainDay:true,filler:true});
+ assert.deepEqual(calls[0],{responsiblePm:id,limit:50,offset:50,planning:true,rainDay:true,filler:true});
  await listJobs({id,active:true,roles:['lead']},{kind:'filler'},gateway);
  assert.equal(calls[1].responsiblePm,undefined);assert.equal(calls[1].filler,true);
  await assert.rejects(listJobs({id,active:true,roles:['helper']},{scope:'all',kind:'filler'},gateway));
@@ -38,7 +38,7 @@ test('metadata transport uses employee identity and one atomic creation endpoint
  await gateway.createClassifiedJob({requestId:id,customer:'Customer',phone:'3095550101',phoneAction:'+13095550101',address:'Fictional'}, {filler:true});
  assert.equal(calls.length,1);assert.ok(calls[0].url.endsWith('/rpc/create_classified_job'));
  assert.equal(JSON.parse(calls[0].init.body).p_classification.filler,true);
- await gateway.listJobs({limit:50,offset:50,rainDay:true,filler:true});
+ await gateway.listJobs({limit:50,offset:50,planning:true,rainDay:true,filler:true});
  const url=new URL(calls[1].url);assert.equal(url.searchParams.get('rain_day'),'eq.true');assert.equal(url.searchParams.get('filler'),'eq.true');assert.equal(url.searchParams.get('lifecycle'),'eq.open');assert.equal(url.searchParams.get('offset'),'50');
  await gateway.jobMarkers([id,id]);assert.equal(calls.length,3);
  await gateway.jobMarkers([]);assert.equal(calls.length,3);

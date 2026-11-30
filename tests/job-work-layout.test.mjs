@@ -43,16 +43,16 @@ async function rendered(role,isOpen=true){
  const dependencies={
   'node:crypto':{randomUUID:()=> 'request'},'../../lib/visit-session':{visitSession:async()=>({actor,gateway})},
   '../../domain/job-work-layout.ts':{groupJobWork},'../../domain/visits.ts':{dateLabel},
-  '../../domain/planning-updates.ts':{materialLabels},'./work-materials':{WorkMaterials:()=>null},
+  '../../domain/planning-updates.ts':{materialLabels},'./work-materials':{WorkMaterials:()=>null},'./remove-work':{RemoveWork:()=>createElement('button',null,'Remove work')},
   './planning-review':{WorkDetails:({description,leadName,visits=[],editable})=>createElement('div',{'data-editable':editable},createElement('h3',null,description),leadName,...visits.map(v=>createElement('div',{key:v.id,'data-visit':v.id})))},
   './inline-visit':{InlineVisit:stub('InlineVisit')},'./visit-editor':{VisitEditor:stub('VisitEditor')},
   './work-card-editor':{WorkCardEditor:stub('WorkCardEditor')},'./work-form':{InlineNewWork:stub('InlineNewWork')}
  };
  const toolsSource=swc.transformSync(readFileSync(new URL('../src/app/components/work-tools.tsx',import.meta.url),'utf8'),{filename:'work-tools.tsx',jsc:{parser:{syntax:'typescript',tsx:true},target:'es2022',transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}}).code;
- const toolExports={};runInNewContext(toolsSource,{exports:toolExports,require:name=>name==='./detail-icons'?{DetailIcon:()=>null}:dependencies[name]??require(name)});
+ const toolExports={};runInNewContext(toolsSource,{exports:toolExports,require:name=>name==='./detail-icons'?{DetailIcon:()=>null}:dependencies[name]??(name.endsWith('/save-feedback')?require('../src/app/components/save-feedback.ts'):require(name))});
  dependencies['./work-tools']=toolExports;
  const source=swc.transformSync(readFileSync(new URL('../src/app/components/job-workspace.tsx',import.meta.url),'utf8'),{filename:'job-workspace.tsx',jsc:{parser:{syntax:'typescript',tsx:true},target:'es2022',transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}}).code;
- const exports={};runInNewContext(source,{exports,require:name=>dependencies[name]??require(name)});
+ const exports={};runInNewContext(source,{exports,require:name=>dependencies[name]??(name.endsWith('/save-feedback')?require('../src/app/components/save-feedback.ts'):require(name))});
  const element=await exports.JobWorkspace({jobId:'job',isOpen,children:createElement('p',null,'Support details')});
  return{html:renderToStaticMarkup(element),reads};
 }
@@ -76,7 +76,7 @@ test('compact scheduled work keeps dates, crew and warnings visible, with no mut
  const {slotLabel}=await import('../src/domain/visits.ts');
  const source=swc.transformSync(readFileSync(new URL('../src/app/components/inline-visit.tsx',import.meta.url),'utf8'),{filename:'inline-visit.tsx',jsc:{parser:{syntax:'typescript',tsx:true},target:'es2022',transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}}).code;
  const dependencies={'../../domain/visits.ts':{dateLabel,slotLabel},'../visit-editor-actions':{loadVisitEditorAction:()=>{throw new Error('Must not load until editing');}},'./visit-editor':{CancelVisit:()=>null},'./visit-card-editor':{VisitCardEditor:()=>null},'./detail-icons':{DetailIcon:()=>null},'./staffing-warning':{StaffingWarning:()=>null}};
- const exports={};runInNewContext(source,{exports,require:name=>dependencies[name]??require(name)});
+ const exports={};runInNewContext(source,{exports,require:name=>dependencies[name]??(name.endsWith('/save-feedback')?require('../src/app/components/save-feedback.ts'):require(name))});
  const v={...visit('v','w'),description:'Cabinets',end_date:'2026-10-23',slot:'day',certainty:'tentative',required_helpers:2,day_conflicts:1,participants:[{id:helper,name:'Test helper',duty:'helping'}]};
  for(const compact of [true,false])for(const editable of [true,false]){
   const html=renderToStaticMarkup(createElement(exports.InlineVisit,{visit:v,editable,compact,hideWorkTitle:true}));
@@ -93,7 +93,10 @@ test('scheduling uses Save work and a normal planning command, with no return-wo
  const visits=await import('../src/domain/visits.ts');
  const source=swc.transformSync(readFileSync(new URL('../src/app/components/visit-editor.tsx',import.meta.url),'utf8'),{filename:'visit-editor.tsx',jsc:{parser:{syntax:'typescript',tsx:true},target:'es2022',transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}}).code;
  const dependencies={'../../domain/visits.ts':visits,'../visit-actions':{saveVisitAction:()=>{throw new Error('No action during render');}}};
- const exports={};runInNewContext(source,{exports,require:name=>dependencies[name]??require(name)});
+ const exports={};runInNewContext(source,{exports,require:name=>dependencies[name]??(name.endsWith('/save-feedback')?require('../src/app/components/save-feedback.ts'):require(name))});
  const html=renderToStaticMarkup(createElement(exports.VisitEditor,{work:[{id:'work',description:'Install cabinets'}],leads:[{id:'lead',display_name:'Test lead'}],pm:true,actorId:'pm',requestId:'stable-request'}));
  assert(html.includes('Save work</button>'));assert(!html.includes('Save visit'));assert(html.includes('name="operation" value="save"'));assert(!html.includes('followUpId'));assert(html.includes('No time set'));assert(html.includes('name="requestId" value="stable-request"'));
 });
+
+test('work removal control is limited to PMs on open jobs',async()=>{for(const role of ['pm','lead','helper']){const {html}=await rendered(role);assert.equal(html.includes('Remove work'),role==='pm');}assert(!(await rendered('pm',false)).html.includes('Remove work'));});
+test('removed work stays historical even with preserved legacy follow-up notes',()=>{const removed=portion('removed',lead,{completion:'removed',returns:[{state:'open',note:'Historical note'}]});const result=groupJobWork({id:'pm',active:true,roles:['pm']},[removed],[]);assert.equal(result.primary.length,0);assert.equal(result.other.length,0);assert.equal(result.completed[0].id,'removed');});

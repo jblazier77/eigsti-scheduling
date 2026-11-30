@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 import { useActionState, useEffect, useState } from 'react';
 import { saveVisitAction, type VisitState } from '../visit-actions';
 import { valuesFromVisit, selectedHelpers, visitCardChange, chooseVisitHelper, type Visit, type VisitValues, type StaffOption } from '../../domain/visits.ts';
@@ -50,7 +51,7 @@ function VisitCardForm({ visit, leads, options, pm, requestId: initialRequest, o
       {!pm && <p className="muted">Existing named help stays assigned. You can fill vacant places.</p>}
     </fieldset>
     <p className="muted">Central time. Dates alone allow several jobs per day. Availability is checked for your chosen dates when you save.</p>
-    {state.message && <p role="status" className="form-message">{state.message}</p>}
+    {saveFeedback({dirty,confirmed:state.message==='Visit saved.',pending,uncertain:state.uncertain,message:state.message})}
     <div className="two-actions"><button className="button primary" aria-busy={pending} disabled={pending||!dirty}>{pending?'Saving...':state.uncertain?'Retry same save':!dirty&&state.message==='Visit saved.'?'Saved':'Save'}</button><button className="button" type="button" disabled={pending||(!dirty&&!state.message)} onClick={() => { if (!state.uncertain || window.confirm('The save may already have completed. Discard this whole draft?')) reset(); }}>Cancel</button></div>
   </form>;
 }

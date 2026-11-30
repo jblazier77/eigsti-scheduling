@@ -49,3 +49,20 @@ test('update uses the employee token and narrow RPC payload; unavailable jobs re
   const missing = new SupabaseSession(config, 'employee-token', async () => Response.json({ code: 'P0002', message: 'private SQL detail' }, { status: 400 }));
   await assert.rejects(missing.updateJob(id, { scope: '' }), { code: 'job_unavailable', message: 'This job is unavailable.' });
 });
+
+test('contract dates accept exact calendar dates, clear explicitly, and never add a date to unrelated edits',()=>{
+ for(const date of ['2028-02-29','2026-11-25','0001-01-01','9999-12-31',''])assert.deepEqual(validateJobPatch({contract_signed_on:date}),{contract_signed_on:date});
+ for(const date of ['2026-02-29','2026-04-31','2026-13-01','2026-00-01','0000-01-01','2026-11-25T12:00:00Z','11/25/2026','2026-1-01','infinity',null,123])assert.throws(()=>validateJobPatch({contract_signed_on:date}),{code:'invalid_input'});
+ const dated={...original,contract_signed_on:'2026-11-25'};
+ assert.deepEqual(changedJobFields(dated,{...dated,scope:'Scope only'}),{scope:'Scope only'});
+ assert.deepEqual(changedJobFields(dated,{...dated,contract_signed_on:''}),{contract_signed_on:''});
+ assert.deepEqual(changedJobFields(original,original),{});
+});
+
+test('contract date uses the existing PM-only command and sends only changed date',async()=>{
+ const writes=[],gateway={updateJob:async(id,patch)=>{writes.push(patch);return {id};}};
+ for(const role of ['lead','helper','admin'])await assert.rejects(updateJob({...pm,roles:[role]},id,{contract_signed_on:'2026-11-25'},gateway));
+ assert.equal(writes.length,0);
+ await updateJob(pm,id,{contract_signed_on:'2026-11-25'},gateway);
+ assert.deepEqual(writes,[{contract_signed_on:'2026-11-25'}]);
+});

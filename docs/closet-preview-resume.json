@@ -1,0 +1,14 @@
+{
+  "target_ref": "ufmcvbbfnbpbcwiypued",
+  "evidence_kind": "historical_operator_results_and_current_metadata",
+  "historical_access_races_passed": true,
+  "historical_evidence": "Operator PowerShell results recorded in docs/status.md: recovery, 58-check rehearsal, independent save conflict/retry and all three access races passed November 1-2. Temporary result files are now missing. These tests have not been rerun.",
+  "current_schema_observation": {
+    "date": "2026-11-23",
+    "source": "Operator-provided Supabase SQL Editor screenshot after unpausing Recovery Test",
+    "design_tables_rls_enabled": true,
+    "tables": ["closet_designs", "closet_design_versions"]
+  },
+  "scope": "Resume isolated browser acceptance only. Does not recreate original receipts, certify current row hashes or approve production release.",
+  "production_ready": false
+}

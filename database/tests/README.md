@@ -104,3 +104,14 @@ Combined acceptance: database/batches/0010_0011_combined.sql runs 60 completion/
 0023 APPLIED: user reported the Saturday update worked as expected after the guarded instructions (16 checks, 0 failed, synthetic fixtures removed). Do not rerun 0023 or earlier migrations. Saturday scheduling is enabled; multi-day work includes Saturdays and skips Sundays. No separate Saturday browser save/calendar confirmation or commit/push is inferred from the SQL acknowledgment. 230 Node tests, TypeScript and isolated production build passed.
 
 0024_vendor_pricing.test.sql has 40 prepared checks for dual-type contacts, publication/replacement/retries, comparable units/pack/grade, role isolation and private sources. Run through its guarded batch in the fictional test project, not against a production database.
+
+0025_remove_work.test.sql: 38 prepared checks for role/relationship/stale-version denial, whole-transaction rollback when one cancellation fails, dates/crew/queue removal, retained history/audit, identical retry, revoked helper access and actual staff rebooking. Use its guarded batch in the fictional project.
+## Closet module checks: 0026
+
+`0026_closet_designs.test.sql` has 58 prepared synthetic transactional checks for admin-only/PM/lead/helper/inactive access, direct-write/Final denial, exact retries, revision conflicts, numeric/unknown-field retention, archive/restore/history and relink revocation. Run only through the reviewed guarded batch in a matching isolated Supabase rehearsal first. These SQL checks and independent concurrent-connection tests have **not** executed in this coding environment; the local Node suite is separate evidence.
+
+0028_job_details_and_order.test.sql: 34 synthetic date/creation/assignment/order/RLS checks, all rolled back. No pgtap extension required. Prepared but not PostgreSQL-executed yet. Use the guarded batch in Recovery Test before releasing the matching Job update; local Node/build checks are separate.
+
+0028 correction: first Recovery Test attempt exposed the existing visits RPC-only privilege boundary. Corrected date helper preserves job/visit checks and table grants. Guarded batch now has 36 checks, including no authenticated SELECT on visits and no unauthorized date-helper leakage. Database rerun pending schema rollback confirmation.
+
+0029_pricing_cost_access.test.sql: 32 synthetic PM/Lead/Admin/Helper/inactive/anonymous cases; monetary fields/raw rows/source access, tied rankings, independent units/quantities and unchanged search normalization. Prepared, not PostgreSQL-executed yet. Use the guarded batch in Recovery Test before preview sync; no earlier SQL rerun.

@@ -42,3 +42,7 @@ Updated operator backups include both eigsti-job-files and vendor-price-sheets, 
 New manifests explicitly identify the bucket. Pricing bytes are stored under storage/vendor-price-sheets/vendor-id/list-id; legacy job bytes retain storage/job-id/file-id. Restore each object to its manifest bucket/key through the target Storage API, never only its database row. Synthetic archive tests verify two buckets and exact bytes. No new live backup, restored database or production hosting is claimed.
 
 October 29 update: owner confirmed the guarded 0024 batch completed as expected (40 checks, 0 failed). This supersedes the prepared/not-applied statements above; do not rerun it. Publish now displays adjacent progress/error/success feedback and selects the first invalid item page, with no native popup for publishing or bulk review attestation. Actual vendor-file acceptance remains in progress.
+
+## November 28 queued pricing revision — implementation prepared
+
+Owner now requires actual costs and original sheets to be PM-only. PR01 and safe performance cleanup implemented locally; new 0029 is prepared, not applied. Lead/Admin-without-PM readers retain relative ordering and lowest flags but no monetary fields, raw price rows, notes or source metadata/files. Upload/review/publish/withdraw requires PM. Existing specification/unit/quantity matching remains and every tied-lowest option is marked. See performance-pricing-review.md for the exact review, 32-check rehearsal batch, role acceptance and rollback instructions. Do not rerun 0024.

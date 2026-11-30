@@ -3,7 +3,7 @@ import { requirePlanner, validDate, visitId, type Visit } from './visits.ts';
 import type { Actor } from './access.ts';
 export type ProgressCommand = 'finish_visit' | 'complete_work' | 'record_return' | 'resolve_return' | 'reopen_work' | 'plan_return';
 export type ReturnWork = { id: string; source_visit_id: string | null; owner_name: string; note: string; due_date: string | null; state: 'open' | 'done'; planned_count: number };
-export type WorkProgress = { id: string; job_id: string; description: string; responsible_lead: string | null; lead_name: string | null; completion: 'open' | 'completed'; remaining_note: string; planned_count: number; returns: ReturnWork[] };
+export type WorkProgress = { id: string; job_id: string; description: string; responsible_lead: string | null; lead_name: string | null; completion: 'open' | 'completed' | 'removed'; updated_at?: string; removed_at?: string | null; remaining_note: string; planned_count: number; returns: ReturnWork[] };
 export type ProgressInput = { workId: string; visitId: string | null; followUpId: string | null; requestId: string; command: ProgressCommand; values: Record<string, unknown> };
 export type ProgressResult = { job_id: string; work_id: string; result_id: string; visit: Visit | null };
 export function progressInput(actor: Actor, form: FormData): ProgressInput {

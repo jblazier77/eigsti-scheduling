@@ -1,0 +1,10 @@
+import './closet-reference/geometry-engine.test.mjs';
+import './closet-reference/room-engine.test.mjs';
+import './closet-reference/capacity-engine.test.mjs';
+import './closet-reference/layout-planner.test.mjs';
+import './closet-reference/project-audit.test.mjs';
+import './closet-reference/project-migration.test.mjs';
+import './closet-reference/project-store.test.mjs';
+import './closet-reference/support-hardware.test.mjs';
+import './closet-reference/room-standards.test.mjs';
+import './closet-reference/closet-scene.test.mjs';

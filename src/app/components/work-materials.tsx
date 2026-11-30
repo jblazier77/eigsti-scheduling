@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 import {useActionState,useEffect,useId,useRef,useState} from 'react';
 import {materialLabels,type MaterialValues,type WorkStatus} from '../../domain/planning-updates.ts';
 import {dateLabel} from '../../domain/visits.ts';
@@ -29,7 +30,7 @@ function MaterialForm({status,canEdit,onReset}:{status:WorkStatus;canEdit:boolea
   <label>Availability<select disabled={locked} value={values.material_status} onChange={e=>{const next=e.target.value as MaterialValues['material_status'];setValues({...values,material_status:next,material_expected_on:['need_to_order','ordered'].includes(next)?values.material_expected_on:null});}}>{Object.entries(materialLabels).map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>
   {['need_to_order','ordered'].includes(values.material_status)&&<label>Expected arrival (optional)<input type="date" disabled={locked} value={values.material_expected_on??''} onChange={e=>setValues({...values,material_expected_on:e.target.value||null})}/></label>}
   <p className="muted">An expected date does not mark material in stock. Update the status when it arrives.</p>
-  {state.message&&<p className="form-message" role="status">{state.message}</p>}
+  {saveFeedback({dirty,confirmed:!!state.values,pending,uncertain:state.uncertain,message:state.message})}
   <div className="two-actions"><button className="button primary" disabled={pending||!dirty||!request}>{pending?'Saving...':state.uncertain?'Retry save':'Save'}</button><button className="button" type="button" disabled={pending} onClick={()=>{if(state.uncertain&&!window.confirm('This save may have completed. Discard the draft?'))return;onReset();}}>Cancel</button></div>
  </form></section>;
 }

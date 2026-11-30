@@ -25,5 +25,5 @@ test('compact contact reader sorts primary with other names, exposes useful acti
  const html=renderToStaticMarkup(createElement(exports.ContactList,props));
  assert(html.indexOf('Alpha Plumbing')<html.indexOf('Zoe Customer'));
  assert(html.includes('Subcontractor'));assert(html.includes('aria-label="Call Alpha Plumbing"'));assert(html.includes('aria-label="Text Alpha Plumbing"'));assert(html.includes('aria-label="Email Alpha Plumbing"'));assert(!html.includes('aria-label="Edit '));assert(!html.includes('Add contact'));
- const pm=renderToStaticMarkup(createElement(exports.ContactList,{...props,isPm:true,canAdd:true}));assert(pm.includes('aria-label="Edit Alpha Plumbing"'));assert(!pm.includes('aria-label="Edit Zoe Customer"'));assert(pm.includes('Add contact'));
+ const pm=renderToStaticMarkup(createElement(exports.ContactList,{...props,isPm:true,canAdd:true}));assert(pm.includes('aria-label="Edit contact: Alpha Plumbing"'));assert(!pm.includes('aria-label="Edit contact: Zoe Customer"'));assert(pm.includes('Add contact'));
 });

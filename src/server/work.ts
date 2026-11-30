@@ -5,6 +5,13 @@ import type { VisitValues,StaffOption } from '../domain/visits.ts';
 import { workUuid, type JobWork, type LeadOption, type WorkPatch, type WorkValues, type WorkChange, type WorkBatchResult } from '../domain/work.ts';
 
 export class WorkSession extends SupabaseSession {
+  async removalContext(jobId:string,workId:string):Promise<{expected:string;description:string}>{
+    const rows=await this.request('/rest/v1/work_items?'+new URLSearchParams({select:'updated_at,description',job_id:'eq.'+workUuid(jobId),id:'eq.'+workUuid(workId),completion:'eq.open',limit:'1'}));
+    const row=rows[0];if(!row)throw new AppError('invalid_input',409,'This work is no longer active. Reload the job to see its current state.');
+    if(typeof row.updated_at!=='string'||!Number.isFinite(Date.parse(row.updated_at)))throw new AppError('connection_failed',503,'Could not load the current work. Try again.');
+    return{expected:row.updated_at,description:row.description};
+  }
+  async removeWork(jobId:string,workId:string,requestId:string,expected:string):Promise<{id:string;job_id:string;removed:boolean}>{return this.request('/rest/v1/rpc/remove_job_work',{method:'POST',body:JSON.stringify({p_job_id:jobId,p_work_id:workId,p_request_id:requestId,p_expected:expected})});}
   async planningStaff(jobId:string|null):Promise<StaffOption[]>{try{return await this.request('/rest/v1/rpc/planning_staff',{method:'POST',body:JSON.stringify({p_job_id:jobId})});}catch(error){if(error instanceof AppError&&error.code==='schema_pending')return [];throw error;}}
   async createStaffedWork(jobId:string,requestId:string,values:WorkValues,plan:VisitValues|null,helpers:number,materials:MaterialValues|null,days:number|null,named:string[]):Promise<{id:string}>{return this.request('/rest/v1/rpc/create_staffed_work',{method:'POST',body:JSON.stringify({p_job_id:jobId,p_request_id:requestId,p_values:values,p_plan:plan,p_helpers:helpers,p_materials:materials,p_days:days,p_named_helpers:named})});}
   async workStatus(jobId:string):Promise<WorkStatus[]> {

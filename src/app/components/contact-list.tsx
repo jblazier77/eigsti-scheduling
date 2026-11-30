@@ -12,7 +12,7 @@ export function ContactList({jobId,isPm,canAdd,contacts,primary,directory,direct
  const [editor,setEditor]=useState<{id:string;requestId?:string}|null>(null);
  const rows=alphabeticalContacts([...contacts,...(primary?[{...primary,id:'primary',job_id:jobId,relationship:'Customer',phone_action:primary.phoneAction,email:'',notes:''}]:[])]);
  const close=()=>setEditor(null);
- return <section className="compact-contacts" aria-label="Job contacts">
+ return <section className="compact-contacts card" aria-label="Job contacts">
   <div className="section-heading"><h3>Contacts <span className="muted">{rows.length}</span></h3>{canAdd && contacts.length<100 && !editor && <button type="button" className="button" onClick={()=>setEditor({id:'new',requestId:crypto.randomUUID()})}><DetailIcon kind="plus"/> Add contact</button>}</div>
   {editor?.id==='new' && <div className="contact-editor"><h4>Add contact</h4>{directoryUnavailable&&<p className="muted">The subcontractor directory is unavailable. You can still enter contact details manually.</p>}<ContactForm key={editor.requestId} jobId={jobId} requestId={editor.requestId} directory={directory} allowCommitment={canManageCommitments} onDone={close}/></div>}
   {commitmentsUnavailable&&<p className="muted">Subcontractor commitments are temporarily unavailable.</p>}
@@ -22,7 +22,7 @@ export function ContactList({jobId,isPm,canAdd,contacts,primary,directory,direct
     <div className="contact-row-actions">
      {contact.phone_action&&<><a className="icon-action edit-details-icon" href={'tel:'+contact.phone_action} title={'Call '+contact.name} aria-label={'Call '+contact.name}><DetailIcon kind="phone"/></a><a className="icon-action edit-details-icon" href={'sms:'+contact.phone_action} title={'Text '+contact.name} aria-label={'Text '+contact.name}><DetailIcon kind="message"/></a></>}
      {contact.email&&<a className="icon-action edit-details-icon" href={'mailto:'+encodeURIComponent(contact.email)} title={'Email '+contact.name} aria-label={'Email '+contact.name}><DetailIcon kind="mail"/></a>}
-     {isPm&&contact.id!=='primary'&&!editor&&<button type="button" className="icon-action edit-details-icon" title={'Edit '+contact.name} aria-label={'Edit '+contact.name} onClick={()=>setEditor({id:contact.id})}><DetailIcon kind="edit"/></button>}
+     {isPm&&contact.id!=='primary'&&!editor&&<button type="button" className="button labelled-edit" title={'Edit '+contact.name} aria-label={'Edit contact: '+contact.name} onClick={()=>setEditor({id:contact.id})}><DetailIcon kind="edit"/><span>Edit contact</span></button>}
     </div>
    </div>
    {contact.notes&&<p className="contact-note preserve-lines">{contact.notes}</p>}

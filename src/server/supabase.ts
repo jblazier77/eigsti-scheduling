@@ -8,7 +8,7 @@ import type { JobClassification, Subcontractor, SubcontractorValues } from '../d
 import type {HelpRequest} from '../domain/planning-review.ts';
 import type {Employee,EmployeeValues} from '../domain/employees.ts';
 export type SupabaseConfig = { url: string; publishableKey: string; environment: 'development' | 'test' | 'production' };
-export type JobDetail = JobSummary & { scope: string; access_notes: string };
+export type JobDetail = JobSummary & { scope: string; access_notes: string; contract_signed_on?:string|null };
 export type CalendarJob = JobClassification & {id:string;customer_name:string;address:string;phone:string;phone_action:string;title:string};
 type Transport = typeof fetch;
 
@@ -48,9 +48,13 @@ export class SupabaseSession implements JobsGateway {
       if (response.status === 403) throw new AppError('not_allowed', 403, 'You do not have access to this action.');
       const detail = await response.json().catch(() => null);
       const code = detail?.code;
+      if(code==='23505'&&['This file was already imported with different job mappings','A source project was already imported. Reconcile it before continuing.'].includes(detail?.message))throw new AppError('import_conflict',409,detail.message);
+      if(['40001','PT409'].includes(code)&&detail?.message==='Design changed. Reload before saving.')throw new AppError('design_conflict',409,'A newer revision exists. Download your changes before reloading.');
+      if(code==='22023'&&['Restore the job before changing its designs','Restore the design before editing','Start a draft before editing a Final design','Link a draft to an open job before finalizing','Start a draft before changing its job','This design is already a draft','Only archived designs can be restored','Open job required','Active design owner required','Invalid design document','Add a short design change summary'].includes(detail?.message))throw new AppError('invalid_input',400,detail.message);
       if (code === 'PGRST205' || code === 'PGRST202' || code === '42P01' || code === '42703' || code === 'PGRST204') throw new AppError('schema_pending', 503, 'This feature is temporarily unavailable. Please try again later.');
       if(code==='22023'&&['You cannot deactivate yourself or remove your own Administrator role.','Employee changed. Refresh before saving again.','Reassign open lead work and future coordination before removing the Lead role.','Reassign future helping work or retain a Lead or Helper role.'].includes(detail?.message))throw new AppError('invalid_input',409,detail.message);
       if(code==='22023'&&['Only currently effective pricing may be published','A newer price list is already current','Price sheet changed. Reopen it before saving.','Vendor is no longer active','Confirm every product price and selling unit','Choose an active Vendor contact','Too many unfinished price sheets','Invalid price row','Invalid price rows','Invalid price sheet'].includes(detail?.message))throw new AppError('invalid_input',409,detail.message);
+      if(code==='22023'&&['Removed work cannot be changed','Only active work can be removed','Work changed. Refresh before removing it.'].includes(detail?.message))throw new AppError('invalid_input',409,detail.message);
       if (code === '55000') throw new AppError('upload_pending', 409, 'The upload is not complete. Keep this tab open and retry.');
       if (code === '42501') throw new AppError('not_allowed', 403, 'You do not have access to this action.');
       if(code==='22023'&&['Resolve today or future crew dates before archiving this job.','Resolve today or future subcontractor commitments before archiving this job.','Job status changed. Refresh the job before trying again.'].includes(detail?.message))throw new AppError('invalid_input',409,detail.message);
@@ -103,16 +107,17 @@ export class SupabaseSession implements JobsGateway {
     return this.request('/rest/v1/rpc/create_job', { method: 'POST', body: JSON.stringify({ p_request_id: input.requestId, p_customer: input.customer, p_phone: input.phone, p_address: input.address }) });
   }
 
-  async listJobs(query: { responsiblePm?: string; limit: number; offset: number; rainDay?: boolean; filler?: boolean; archived?:boolean }): Promise<JobSummary[]> {
-    const params = new URLSearchParams({ select: 'id,customer_name,phone,phone_action,address,title,responsible_pm,lifecycle,priority,rain_day,filler,whole_house,trades', order: 'priority.asc.nullslast,created_at.desc,id.desc', limit: String(query.limit), offset: String(query.offset), lifecycle: query.archived?'in.(archived,closed)':'eq.open' });
+  async listJobs(query: { responsiblePm?: string; limit: number; offset: number; rainDay?: boolean; filler?: boolean; archived?:boolean;planning?:boolean }): Promise<JobSummary[]> {
+    const fields='id,customer_name,phone,phone_action,address,title,responsible_pm,lifecycle,priority,rain_day,filler,whole_house,trades';
+    const params = new URLSearchParams({ select: fields+(query.planning?',contract_signed_on,scheduled_start_on,assigned_work_count,open_work_count,assigned_leads':''), order: query.planning?'sort_group.asc,sort_date.asc.nullslast,priority.asc.nullslast,id.asc':'priority.asc.nullslast,created_at.desc,id.desc', limit: String(query.limit), offset: String(query.offset), lifecycle: query.archived?'in.(archived,closed)':'eq.open' });
     if (query.rainDay) params.set('rain_day','eq.true');
     if (query.filler) params.set('filler','eq.true');
     if (query.responsiblePm) params.set('responsible_pm', 'eq.' + query.responsiblePm);
-    return this.request('/rest/v1/jobs?' + params);
+    return this.request('/rest/v1/'+(query.planning?'job_list_summary':'jobs')+'?' + params);
   }
 
   async getJob(id: string): Promise<JobDetail | null> {
-    const params = new URLSearchParams({ select: 'id,customer_name,phone,phone_action,address,title,scope,access_notes,responsible_pm,lifecycle,priority,rain_day,filler,whole_house,trades', id: 'eq.' + id, limit: '1' });
+    const params = new URLSearchParams({ select: 'id,customer_name,phone,phone_action,address,title,scope,access_notes,contract_signed_on,responsible_pm,lifecycle,priority,rain_day,filler,whole_house,trades', id: 'eq.' + id, limit: '1' });
     const rows = await this.request('/rest/v1/jobs?' + params);
     return rows[0] ?? null;
   }

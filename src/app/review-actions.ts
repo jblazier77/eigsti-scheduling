@@ -6,7 +6,7 @@ import {AppError,requirePm,requireActive} from '../domain/access.ts';
 import {optionalNumber} from '../domain/planning-review.ts';
 import {validateCreateJob} from '../domain/jobs.ts';
 import {validateJobPatch} from '../domain/job-edits.ts';
-import {classificationPatch} from '../domain/job-classification.ts';
+import {classificationPatch,defaultWorkName} from '../domain/job-classification.ts';
 import {validateContact} from '../domain/contacts.ts';
 import {validateWork,workUuid} from '../domain/work.ts';
 import {validateOptionalPlan,validateMaterial,helperCount} from '../domain/planning-updates.ts';
@@ -29,12 +29,15 @@ export async function saveWorkDetailsAction(_prev:FormState,form:FormData):Promi
 export async function createWorkspaceAction(_prev:FormState,form:FormData):Promise<FormState>{try{
  const {actor,gateway}=await workSession(true);requirePm(actor);
  const basic=validateCreateJob({requestId:form.get('requestId'),customer:form.get('customer'),phone:form.get('phone'),address:form.get('address')});
- const details=read(form,'details');if(!details||typeof details!=='object'||Array.isArray(details)||Object.keys(details).some(k=>!['title','scope','access_notes'].includes(k)))throw new AppError('invalid_input',400,'Check the job details.');
+ const details=read(form,'details');if(!details||typeof details!=='object'||Array.isArray(details)||Object.keys(details).some(k=>!['title','scope','access_notes','contract_signed_on'].includes(k)))throw new AppError('invalid_input',400,'Check the job details.');
  const patch=Object.keys(details).length?validateJobPatch(details):{};
  const work=read(form,'work'),contacts=read(form,'contacts');
  if(!Array.isArray(work)||work.length>20||!Array.isArray(contacts)||contacts.length>20)throw new AppError('invalid_input',400,'Use up to 20 tasks and contacts during setup.');
+ const classification=classificationPatch(read(form,'classification'));
+ // Always send explicit initial work through the existing atomic creation command.
+ if(!work.length)work.push({values:{description:defaultWorkName(classification.trades),responsible_lead:null},plan:null,helpers:0,named_helpers:[],materials:null,days:null});
  const tasks=work.map(row=>{const values=validateWork(row.values) as WorkValues,plan=validateOptionalPlan(row.plan,values),helpers=helperCount(String(row.helpers));if(plan&&plan.required_helpers!==helpers)throw new AppError('invalid_input',400,'Check the helper count.');const rawNamed=row.named_helpers??[];if(!Array.isArray(rawNamed)||rawNamed.length>20)throw new AppError('invalid_input',400,'Check the helpers.');const named_helpers=rawNamed.map(workUuid);if(new Set(named_helpers).size!==named_helpers.length||named_helpers.length>helpers||named_helpers.includes(values.responsible_lead??'')||named_helpers.length>0&&!plan)throw new AppError('invalid_input',400,'Choose a date, a separate lead and enough helper spaces.');return {values,plan,helpers,named_helpers,materials:row.materials===null?null:validateMaterial(row.materials),days:optionalNumber(row.days,'days')};});
- const result=await gateway.createWorkspace(basic,classificationPatch(read(form,'classification')),patch,optionalNumber(form.get('priority'),'priority'),tasks,contacts.map(c=>validateContact(c)));refresh(result.id);return {message:'Job saved.',jobId:result.id};
+ const result=await gateway.createWorkspace(basic,classification,patch,optionalNumber(form.get('priority'),'priority'),tasks,contacts.map(c=>validateContact(c)));refresh(result.id);return {message:'Job saved.',jobId:result.id};
  }catch(e){return failed(e);}}
 
 export async function saveWorkSetupAction(_prev:FormState,form:FormData):Promise<FormState>{try{

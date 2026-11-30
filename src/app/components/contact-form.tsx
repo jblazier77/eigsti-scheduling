@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 
 import Link from 'next/link';
 import { useActionState, useEffect, useId, useState } from 'react';
@@ -62,7 +63,7 @@ export function ContactForm({ jobId, contactId, requestId, original = emptyConta
         : <input id={formId+field.name} type={field.name === 'phone' ? 'tel' : field.name === 'email' ? 'email' : 'text'} required={field.required} maxLength={field.max} value={values[field.name]} readOnly={locked} onChange={event => setValues({ ...values, [field.name]: event.target.value })} />}
     </div>)}</div>
     {!contactId&&allowCommitment&&isSubcontractor(values.relationship)&&<fieldset disabled={locked} className="commitment-fields"><legend>Subcontractor commitment (optional)</legend><label>Date<input type="date" min="2000-01-01" max="2099-12-31" value={commitment.commitment_date} onChange={e=>setCommitment({...commitment,commitment_date:e.target.value})}/></label><label>What was promised or is needed<textarea rows={2} maxLength={2000} value={commitment.note} onChange={e=>setCommitment({...commitment,note:e.target.value})}/></label></fieldset>}
-    {state.message && <p className="form-message" role="alert">{state.message}</p>}
+    {saveFeedback({dirty:dirty&&!savedJob,confirmed:!!state.jobId,pending,uncertain:state.uncertain,message:state.message})}
     {archiveState.message && <p className="form-message" role="alert">{archiveState.message}</p>}
     {(state.uncertain || archiveState.uncertain) && <p className="muted">{!contactId ? 'Your details are retained. Retry this same save to avoid adding a duplicate.' : <><a href={detailPath} target="_blank" rel="noreferrer">Check the saved contacts in a new tab</a> before trying again. Saving again replaces the fields changed on this form.</>}</p>}
     <div className="two-actions"><button className="button primary" name="intent" value="save" disabled={busy || !!state.jobId || (!!contactId && !dirty)}>{pending ? 'Saving...' : state.jobId ? 'Saved. Opening...' : state.uncertain && !contactId ? 'Retry this save' : contactId ? 'Save contact' : 'Add contact'}</button>

@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 import {useActionState,useEffect,useRef,useState,useTransition} from 'react';
 import {savePriorityAction,saveWorkSetupAction} from '../review-actions';
 import {optionalNumber} from '../../domain/planning-review.ts';
@@ -26,9 +27,8 @@ export function JobPriority({jobId,priority,editable}:{jobId:string;priority:num
  if(!editable)return <span className="badge">{priority==null?'No priority set':'Priority '+priority}</span>;
  return <form className="job-priority priority-inline" onSubmit={e=>{e.preventDefault();save();}}>
   <label>Priority<input ref={input} name="priority" aria-label="Job priority" type="number" min="1" max="9999" step="1" placeholder="—" value={value} readOnly={pending||!!state.uncertain} title="Saves and re-sorts when you leave this field or press Enter" onChange={e=>{setValue(e.target.value);setState({message:''});request.current=null;}} onBlur={save}/></label>
-  {pending&&<span className="muted" role="status">Saving…</span>}
-  {!pending&&state.message&&!state.jobId&&<span className="priority-error" role="alert">{state.message}<button type="button" className="button" onClick={save}>Retry</button></span>}
-  {!pending&&state.jobId&&<span className="sr-only" role="status">Priority saved. Jobs re-sorted.</span>}
+  {saveFeedback({dirty:value!==baseline,pending,confirmed:!!state.jobId,uncertain:state.uncertain,message:state.message})}
+  {!pending&&state.message&&!state.jobId&&<button type="button" className="button" onClick={save}>Retry</button>}
  </form>;
 }
 
@@ -80,6 +80,6 @@ function WorkDetailsForm(props:WorkCardProps&{onReset:()=>void}){
  {editable&&newDate&&<div className="work-input-grid"><label>Last day<input type="date" required value={newLastDate||newDate} disabled={locked} onChange={e=>{touch();setNewLastDate(e.target.value);}}/></label><label>Time (optional)<select value={newSlot} disabled={locked} onChange={e=>{touch();setNewSlot(e.target.value as VisitValues['slot']);}}>{[['day','No time set'],['all_day','Reserve all day'],['morning','Morning'],['afternoon','Afternoon'],['timed','Specific hours']].map(([key,label])=><option value={key} key={key}>{label}</option>)}</select></label>{newSlot==='timed'&&<><label>Start<input type="time" required min="07:00" max="15:30" value={newStartTime} disabled={locked} onChange={e=>{touch();setNewStartTime(e.target.value);}}/></label><label>End<input type="time" required min="07:00" max="15:30" value={newEndTime} disabled={locked} onChange={e=>{touch();setNewEndTime(e.target.value);}}/></label></>}</div>}
  {editable&&!newDate&&!dates.length&&<p className="muted">Choose a date to assign a person. Undated work can still request help.</p>}
  {editable&&newDate&&!values.responsible_lead&&<span className="staffing-warning" role="status">⚠ Lead needed</span>}{editable&&newDate&&<div className="named-help"><strong>Help for new date · {newHelpers.length}/{values.default_helpers}</strong>{newHelpers.map(id=><span className="assigned-helper" key={id}>{staff.find(p=>p.id===id)?.name??'Selected helper'}<button type="button" className="icon-action" disabled={locked} aria-label={'Remove '+(staff.find(p=>p.id===id)?.name??'helper')} onClick={()=>{touch();setNewHelpers(ids=>ids.filter(p=>p!==id));}}>×</button></span>)}{!staff.filter(p=>p.id!==values.responsible_lead).length&&<p className="muted">No active helping staff to choose. An administrator can check employee roles.</p>}</div>}
- {state.message&&<p role="status">{state.message}</p>}<div className="two-actions"><button className="button primary" disabled={pending||!dirty||!request}>{pending?'Saving…':state.uncertain?'Retry save':'Save'}</button><button className="button" type="button" disabled={pending||!dirty&&!state.message} onClick={()=>{if(state.uncertain&&!confirm('Save may have completed. Discard this draft?'))return;props.onReset();}}>Cancel</button></div>
+ {saveFeedback({dirty,confirmed:state.message==='Work saved.',pending,uncertain:state.uncertain,message:state.message})}<div className="two-actions"><button className="button primary" disabled={pending||!dirty||!request}>{pending?'Saving…':state.uncertain?'Retry save':'Save'}</button><button className="button" type="button" disabled={pending||!dirty&&!state.message} onClick={()=>{if(state.uncertain&&!confirm('Save may have completed. Discard this draft?'))return;props.onReset();}}>Cancel</button></div>
  </form>;
 }

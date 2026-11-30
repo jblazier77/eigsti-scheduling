@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 
 import Link from 'next/link';
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
@@ -70,7 +71,7 @@ function WorkCardForm({ jobId, work, leads, requestId: initialRequest, onCancel,
         </select></div>
       </div> : <><h3>{item.description}</h3><p>{item.lead_name || 'Lead not assigned yet'} <span className="badge">Completed</span></p></>}</div>)}
       {!leads.length && <p className="muted">No active lead accounts are available. You can leave work unassigned.</p>}
-      {state.message && <p className="form-message" role="status">{state.message}</p>}
+      {saveFeedback({dirty,confirmed:!!state.jobId,pending,uncertain:state.uncertain,message:state.message})}
       {state.uncertain && <p className="muted"><a href={'/jobs/' + jobId} target="_blank" rel="noreferrer">Check saved work in a new tab</a> if needed. Your changes are retained. Retry to confirm whether the entire card was saved.</p>}
       <div className="work-inline-actions"><button className="button primary" aria-busy={pending} disabled={pending || !dirty}>{pending ? 'Saving...' : state.uncertain ? 'Retry save' : !dirty && state.jobId ? 'Saved' : 'Save'}</button><button type="button" className="button" disabled={pending || (!onDone && !dirty && !state.message)} onClick={() => {
         if (!state.uncertain || window.confirm('The last save may already have completed. Discard this draft and show the last loaded values?')) onCancel();

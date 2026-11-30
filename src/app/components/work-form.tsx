@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 
 import Link from 'next/link';
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
@@ -92,7 +93,7 @@ export function WorkForm({ jobId, workId, requestId, original, leads, staff=[], 
       {slot==='timed'&&<div className="two-actions"><label>Start<input type="time" min="07:00" max="15:30" required value={startTime} onChange={e=>setStartTime(e.target.value)}/></label><label>End<input type="time" min="07:00" max="15:30" required value={endTime} onChange={e=>setEndTime(e.target.value)}/></label></div>}</div>}
       <p className="muted field-hint">Leave blank to schedule later. Dates need a lead; times are optional.</p>
     </fieldset>}
-    {state.message && <p className="form-message" role="alert">{state.message}</p>}
+    {saveFeedback({dirty:dirty&&!state.jobId,confirmed:!!state.jobId||state.message==='Work and lead saved.',pending,uncertain:state.uncertain,message:state.message})}
     {state.uncertain && <p className="muted">{workId ? <><a href={'/jobs/' + jobId} target="_blank" rel="noreferrer">Check the saved work in a new tab</a> before saving again. Only changed fields will be replaced.</> : 'Retry this same save to avoid adding duplicate work.'}</p>}
     <div className={inline ? 'work-inline-actions' : 'two-actions'}>
       <button className="button primary" disabled={pending || !!state.jobId || (!!workId && !dirty)}>{pending ? 'Saving...' : state.jobId ? 'Saved. Opening...' : inline ? 'Save' : workId ? 'Save work and lead' : state.uncertain ? 'Retry this save' : 'Save work'}</button>

@@ -4,7 +4,7 @@ import { uuidPattern } from './jobs.ts';
 export type WorkValues = { description: string; responsible_lead: string | null };
 export type WorkPatch = Partial<WorkValues>;
 export type WorkChange = { work_id: string; patch: WorkPatch };
-export type JobWork = WorkValues & { id: string; job_id: string; lead_name: string | null; completion: 'open' | 'completed' };
+export type JobWork = WorkValues & { id: string; job_id: string; lead_name: string | null; completion: 'open' | 'completed' | 'removed' };
 export type WorkBatchResult = { id: string; work: JobWork[] };
 export type LeadOption = { id: string; display_name: string };
 export type WorkGateway = {

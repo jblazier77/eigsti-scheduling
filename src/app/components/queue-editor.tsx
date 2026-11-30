@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 import {DetailIcon} from './detail-icons';
 
 import Link from 'next/link';
@@ -48,7 +49,7 @@ function QueueForm({ queue, requestId: initialRequest, onCancel, markers={} }: P
     <form action={action} className="stack">
       <input type="hidden" name="leadId" value={baseline.lead_id} /><input type="hidden" name="requestId" value={requestId} /><input type="hidden" name="order" value={JSON.stringify(order)} />
       <ol className="queue-list">{order.map((id, index) => { const item = byId.get(id)!; return <li key={id} className="queue-row"><span className="queue-position">{index + 1}</span><div className="queue-details"><h3><Link href={'/jobs/'+item.job_id} onClick={event=>{if(pending||(dirty&&!window.confirm('Leave this queue? Unsaved order changes will be lost.')))event.preventDefault();}}>{item.description}</Link></h3><p>{item.job_title}</p><JobMarkers value={markers[item.job_id]??{}}/><span className="badge">{item.readiness === 'ready' ? 'Ready' : item.waiting_until ? 'Waiting until ' + item.waiting_until : 'Waiting'}</span></div><div className="queue-moves"><button type="button" className="button" disabled={locked || index === 0} aria-label={'Move ' + item.description + ' up'} onClick={() => setOrder(moveQueueItem(order, id, -1))} title="Move up"><DetailIcon kind="up"/></button><button type="button" className="button" disabled={locked || index === order.length - 1} aria-label={'Move ' + item.description + ' down'} onClick={() => setOrder(moveQueueItem(order, id, 1))} title="Move down"><DetailIcon kind="down"/></button></div></li>; })}</ol>
-      {state.message && <p className="form-message" role="status">{state.message}</p>}
+      {saveFeedback({dirty,confirmed:!!state.saved,pending,uncertain:state.uncertain,message:state.message})}
       {state.membershipChanged && <button type="button" className="button" onClick={() => window.location.reload()}>Reload queue</button>}
       {state.uncertain && <p className="muted">Retry confirms this same save. It will not reapply an old order over a newer saved order.</p>}
       {(dirty||state.uncertain)&&<div className="work-inline-actions"><button className="button primary" aria-busy={pending} disabled={pending || !dirty || state.membershipChanged}>{pending ? 'Saving...' : state.uncertain ? 'Retry save' : !dirty && state.saved ? 'Saved' : 'Save'}</button><button type="button" className="button" disabled={pending || (!dirty && !state.message)} onClick={() => { if (!state.uncertain || window.confirm('The last save may already have completed. Discard this draft?')) onCancel(); }}>Cancel</button></div>}

@@ -1,4 +1,5 @@
 'use client';
+import {saveFeedback} from './save-feedback';
 import { useActionState, useEffect, useState } from 'react';
 import { classificationChanges, trades, type JobClassification, type Trade } from '../../domain/job-classification.ts';
 import { saveClassificationAction, type ClassificationState } from '../classification-actions';
@@ -36,7 +37,7 @@ function ClassificationForm({jobId,original,requestId,cancel}:{jobId:string;orig
   useEffect(()=>{if(!dirty)return;const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[dirty]);
   return <form action={action} className="stack"><input type="hidden" name="jobId" value={jobId}/><input type="hidden" name="requestId" value={request}/><input type="hidden" name="patch" value={JSON.stringify(patch)}/>
     <ClassificationFields value={value} onChange={setValue} disabled={pending||state.uncertain}/>
-    {state.message&&<p role="status">{state.message}</p>}{state.uncertain&&<p>Keep this draft for retry; the last save may already have completed.</p>}
+    {saveFeedback({dirty,confirmed:!!state.saved,pending,uncertain:state.uncertain,message:state.message})}{state.uncertain&&<p>Keep this draft for retry; the last save may already have completed.</p>}
     {(dirty||state.uncertain)&&<div className="two-actions"><button className="button primary" disabled={pending||!dirty} aria-busy={pending}>{pending?'Saving…':state.uncertain?'Retry save':!dirty&&state.saved?'Saved':'Save'}</button><button className="button" type="button" disabled={pending||!dirty&&!state.message} onClick={()=>{if(!state.uncertain||window.confirm('The last save may have completed. Discard this draft?'))cancel();}}>Cancel</button></div>}
   </form>;
 }

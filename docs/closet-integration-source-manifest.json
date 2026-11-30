@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-31",
+  "scheduling": {
+    "repository": "jblazier77/eigsti-scheduling",
+    "branch": "phase-0-foundation",
+    "localHead": "64f44ab",
+    "remoteHeadFreshlyVerified": false,
+    "existingUncommittedChangesPreserved": true
+  },
+  "closet": {
+    "siteProjectId": "appgprj_6a92f86a7a308191bd1ba6b581f6e29c",
+    "siteVersion": 48,
+    "sourceCommit": "257b92564cd5057375cdaa4637c27e4fa1a22754",
+    "sourceRoot": "C:/Users/jrbla/.codex/.chatgpt-projects/g-p-6a92f3d5d57881919ec350e09fc43e98/eigsti-closet-designer",
+    "trackedFileVerification": {
+      "total": 141,
+      "exactBytes": 5,
+      "crlfOnly": 136,
+      "otherDifferences": 0
+    },
+    "hashEncoding": "UTF-8 source with CRLF normalized to LF",
+    "files": [
+      {
+        "path": "app/closet-designer.tsx",
+        "normalizedBytes": 197358,
+        "sha256": "8acf1d8228c44777ed3ad6671122222ee63e357c324df84771af0bcfc5164e1f"
+      },
+      {
+        "path": "app/closet-3d.tsx",
+        "normalizedBytes": 9324,
+        "sha256": "4cfe73c2d6b1825d4812ef2e2f9f90b59336b57d7b3bd6c89098e3004c01d5e6"
+      },
+      {
+        "path": "app/globals.css",
+        "normalizedBytes": 69849,
+        "sha256": "b7a5feee99070df0ebbbbbc84c9c9e0bf47de275336d97a6991052c21b81ab67"
+      },
+      {
+        "path": "app/number-input-selection.tsx",
+        "normalizedBytes": 592,
+        "sha256": "905fad062980ae1ef17728049b52edf58b59b6cb3fc99164b5ed6705ea8bc21d"
+      },
+      {
+        "path": "lib/geometry-engine.js",
+        "normalizedBytes": 7085,
+        "sha256": "68d776498f27c522ba56987b51077728ea218fd2acad01468dc0d7b93be421ba"
+      },
+      {
+        "path": "lib/closet-rules.js",
+        "normalizedBytes": 37626,
+        "sha256": "276264d8c03d24b97a6010e13fb3684873ce3eec11c53b3ef9dc93bd7343da00"
+      },
+      {
+        "path": "lib/room-engine.js",
+        "normalizedBytes": 12158,
+        "sha256": "9f9be0ca09ea88070ee23bdcfb330744eba0bec5c581852d6e2050014ce9d276"
+      },
+      {
+        "path": "lib/project-migration.js",
+        "normalizedBytes": 3702,
+        "sha256": "f4aa8d7af1ef4532f5e4f28f8e2a53a7e90533fb18aff4e45ad297b3ceeaa1ba"
+      },
+      {
+        "path": "lib/project-store.js",
+        "normalizedBytes": 3249,
+        "sha256": "c992b1097de7140bac8f8c1a1b12e8605872f1ee14e287edc75083542b183d55"
+      },
+      {
+        "path": "lib/project-audit.js",
+        "normalizedBytes": 2087,
+        "sha256": "49af2a51027abe4f7ad87253129d0edf0dcb281fc62b0e4b1e11f499cc081cb8"
+      },
+      {
+        "path": "lib/capacity-engine.js",
+        "normalizedBytes": 6393,
+        "sha256": "bae8efba5599d1c52573a7dea7551423a427b0d5b1ee65b2478375e15a4c8be0"
+      },
+      {
+        "path": "lib/layout-planner.js",
+        "normalizedBytes": 6238,
+        "sha256": "74b892b2895f25eba01c4ef4d7cab0d6a5bff993751e76628e0c0ba57a765772"
+      },
+      {
+        "path": "lib/closet-scene.js",
+        "normalizedBytes": 3805,
+        "sha256": "6a14a8f684d1949b0010ea453d76f17ea5786a6ba27d0a4905026087b7ce96af"
+      },
+      {
+        "path": "lib/review-workflow.js",
+        "normalizedBytes": 6278,
+        "sha256": "0f48566a3c113f1029c6bd0d5e4211ef7f8836af96b5f0c09ee8c6ec1de5dcb8"
+      },
+      {
+        "path": "lib/server-workspace.ts",
+        "normalizedBytes": 2882,
+        "sha256": "eb354498c18b2abb3d52c91650116a4dbb143fd30f2c112518b06fd670637b6a"
+      },
+      {
+        "path": "db/schema.ts",
+        "normalizedBytes": 1187,
+        "sha256": "72de612f7fbaae92d8344c7c262a648f320a8183f760c2a132223de441011437"
+      },
+      {
+        "path": "package.json",
+        "normalizedBytes": 1974,
+        "sha256": "b1928b12189b28e9aa29a67f81a8cbd70d161fd2f41f7c5a6b91bc0dde95740c"
+      },
+      {
+        "path": "package-lock.json",
+        "normalizedBytes": 498551,
+        "sha256": "cd5b618377ccde9631ec88975e0d13c9473ee88e1a4613043feb5f9ca1a6977a"
+      }
+    ]
+  },
+  "sourceData": {
+    "workspaceRevisionObserved": 5,
+    "completeExportAvailable": false,
+    "warning": "Database viewer truncated JSON. Not usable as an import artifact."
+  }
+}

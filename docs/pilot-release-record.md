@@ -10,15 +10,15 @@ Status: NOT RELEASED. Prepared 2026-10-24. Blank fields are not approvals.
 | Pilot project identity / environment / hosting URL | Pending | |
 | Clean-project migration application 0001-0016 | Pending; existing isolated project is already applied | |
 | Read-only readiness SQL, ten PASS results | User reported all ten PASS on existing isolated project | |
-| Actual database/Auth/private-file export | User-reported live backup succeeded; 3 files, 1 storage object; integrity verified. Restore still pending. | 2026-10-24 |
+| Actual database/Auth/private-file export | Fresh user-reported backup succeeded; 4 files, 2 storage objects; integrity verified. November 1 run recorded in status.md. Restore still pending. | 2026-11-01 |
 | Actual native atomic archive publication | User ordinary-PowerShell run published verified encrypted archive successfully | 2026-10-24 |
-| Separate offsite copy downloaded and verified | Owner downloaded from OneDrive web; verification passed and SHA-256 matches original. Same OneDrive account; independent account recovery not demonstrated. | User-reported |
-| Isolated database/Auth/file restore and sign-in | Pending; record run/hash/counts/duration | |
+| Separate offsite copy downloaded and verified | November 1 archive downloaded to Downloads; verification passed with the original run ID, counts and exact SHA-256. Same OneDrive account; independent account recovery not demonstrated. | User-reported, 2026-11-01 |
+| Isolated database/Auth/file restore and sign-in | PASSED in Recovery Test ufmcvbbfnbpbcwiypued: 52 tables/851 rows match; both private buckets/objects match downloaded hashes; 7 restored accounts across admin/PM/lead/helper roles signed in with exact job scopes, direct-write denial and anonymous job/file denial. Test sessions closed. Browser acceptance is separate and pending. | User-reported, 2026-11-01 |
 | Daily offsite runner and failure monitoring | Pending; no schedule enabled | |
 | Manual accounts/reset and recovery administrator | Partial existing test evidence; pilot accounts pending | |
 | PM/lead/helper scope and already-active deactivation | Existing role tests; hosted live-session check pending | |
 | Leads helping others, date-only vs timed conflicts | Automated/earlier partial checks; grouped pilot check pending | |
-| Actual concurrent editors and interrupted saves | Pending | |
+| Actual concurrent editors and interrupted saves | Closet DB CAS and all 3 access races passed in Recovery Test: observed independent-session blocking, one CAS winner/40001 loser, exact retry/no duplicate history, 42501 after deactivation/demotion/assignment removal, helper read preserved, clean fixtures and unchanged 29 app tables/Auth count. Application/browser interrupted-save acceptance pending. | User-reported, 2026-11-02 |
 | Phone/tablet navigation, photo/PDF, saved-state review | Pending | |
 | Workload/load measurement and release rollback check | Pending | |
 | Owner accepts named users/jobs and limited pilot | Pending | |

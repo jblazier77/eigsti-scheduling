@@ -6,7 +6,12 @@ export const priceUnits=['each','linear_ft','sq_ft','sq_yard','board_ft','mbf','
 export type PriceRow={description:string;sku:string;comparison:string;unit:string;quantity:number;price:number|null;source:string;confirmed:boolean};
 export type PriceList={id:string;vendor_id:string;catalog:string;effective_on:string;expires_on:string|null;notes:string;filename:string;mime_type:string;byte_size:number;object_path:string;status:string;version:number;created_at:string};
 export type PriceHit=PriceRow&{list_id:string;vendor_id:string;vendor_name:string;effective_on:string;expires_on:string|null;catalog:string;notes:string;lowest:number;stale:boolean};
-export function requirePricing(actor:Actor|null,write=false){requireActive(actor);if(!actor.roles.some(r=>write?['pm','admin'].includes(r):['pm','admin','lead'].includes(r)))throw new AppError('not_allowed',403,write?'A PM or administrator is required.':'PM or lead access is required.');}
+export type RankedPriceHit=Pick<PriceHit,'list_id'|'vendor_id'|'vendor_name'|'comparison'|'unit'|'quantity'|'effective_on'|'expires_on'|'stale'>&{price_rank:number;is_lowest:boolean;price?:number;lowest?:number;description?:string;sku?:string;catalog?:string;notes?:string;source?:string};
+export function visiblePriceResults(result:{items:RankedPriceHit[];total:number},canSeeCosts:boolean){return {total:result.total,items:result.items.map(r=>{
+ const ranked:RankedPriceHit={list_id:r.list_id,vendor_id:r.vendor_id,vendor_name:r.vendor_name,comparison:r.comparison,unit:r.unit,quantity:r.quantity,effective_on:r.effective_on,expires_on:r.expires_on,stale:r.stale,price_rank:r.price_rank,is_lowest:r.is_lowest};
+ return canSeeCosts?{...ranked,price:r.price,lowest:r.lowest,description:r.description,sku:r.sku,catalog:r.catalog,notes:r.notes,source:r.source}:ranked;
+})};}
+export function requirePricing(actor:Actor|null,write=false){requireActive(actor);if(!actor.roles.some(r=>write?r==='pm':['pm','admin','lead'].includes(r)))throw new AppError('not_allowed',403,write?'A project manager is required.':'PM or lead access is required.');}
 export function normalizeProduct(s:string){return s.toLowerCase().normalize('NFKC').replace(/doug(?:las)?\.?\s*fir|\bdf\b/g,'douglas fir').replace(/(\d)\s*[x\u00d7]\s*(?=\d)/g,'$1x').replace(/['\u2019"]/g,'').replace(/[^a-z0-9#./x -]/g,' ').replace(/\s+/g,' ').trim();}
 export function validatePriceRows(input:unknown,publish=false):PriceRow[]{
  if(!Array.isArray(input)||input.length>2000||publish&&!input.length)throw new AppError('invalid_input',400,'Use 1–2,000 items when publishing. Split larger catalogs.');

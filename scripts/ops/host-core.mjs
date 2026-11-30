@@ -3,7 +3,7 @@ export async function checkHost(input,transport=fetch){
  const base=new URL(input);
  if(base.protocol!=='https:'||base.username||base.password||base.port||base.pathname!=='/'||base.search||base.hash)throw new Error('Use the hosted HTTPS origin only.');
  const id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
- const routes=[['/login','public'],['/jobs','page'],['/queue','page'],['/schedule','page'],['/employees','page'],['/subcontractors','page'],['/account','page'],['/api/jobs','api'],['/jobs/'+id+'/files/'+id+'/download','api'],['/jobs/'+id+'/files/'+id+'/preview','api']];
+ const routes=[['/login','public'],['/jobs','page'],['/queue','page'],['/schedule','page'],['/employees','page'],['/subcontractors','page'],['/account','page'],['/pricing','page'],['/designs','page'],['/designs/new','page'],['/designs/import','page'],['/designs/'+id,'page'],['/designs/'+id+'/history','page'],['/api/jobs','api'],['/api/designs/'+id,'api'],['/api/designs/owners','api'],['/pricing/source/'+id,'api'],['/jobs/'+id+'/files/'+id+'/download','api'],['/jobs/'+id+'/files/'+id+'/preview','api']];
  const results=[];
  for(const [path,type]of routes){
   try{

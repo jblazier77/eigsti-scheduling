@@ -70,3 +70,82 @@ input,select{min-width:0;max-width:100%}
 .helper-multiselect{border:0;padding:0;margin:0;min-width:0;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px}.helper-multiselect legend{font-size:.9rem;font-weight:650;margin-bottom:3px}.helper-multiselect .staff-choice{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0}.helper-multiselect input[type=checkbox]{width:20px;min-height:20px;height:20px;margin:0}
 
 .price-group h2{font-size:1.05rem}.price-result{display:flex;justify-content:space-between;gap:.6rem;padding:.65rem 0;border-top:1px solid #d9e3dc}.price-result p{margin:.2rem 0}.price-result>div{min-width:0}.price-result>div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}.price-amount{font-size:1.3rem;color:#175438}.price-review-item{min-width:0;border:1px solid #d9e3dc;border-radius:.5rem;padding:.55rem;margin:.5rem 0}.price-review-item label{font-size:.85rem}.price-review-rows{min-width:0}.price-group .button{font-size:.85rem}@media(max-width:520px){.price-result{display:grid;grid-template-columns:1fr}.price-result>div:last-child{align-items:flex-start;flex-direction:row;flex-wrap:wrap}.price-review-item .work-input-grid{grid-template-columns:1fr 1fr}.price-review-item label:first-child,.price-review-item label:nth-child(2){grid-column:1/-1}}
+
+/* Month is a compact overview; detailed plans stay on the job/day views. */
+.schedule-month{gap:.3rem}.schedule-month .schedule-column{padding:.35rem;min-height:5rem}.schedule-month .schedule-column>h3{margin:.1rem 0 .35rem;font-size:.8rem}.schedule-month .calendar-work{padding:.4rem!important;margin:.3rem 0!important}.month-work-summary{display:grid;gap:.2rem;font-size:.78rem;line-height:1.3}.month-work-summary .calendar-job-header{margin:0;gap:0}.schedule-month .month-work-summary .calendar-job-header strong{font-size:.8rem}.month-work-summary h4{margin:0;font-size:.82rem;line-height:1.3;font-weight:750}.month-work-time{font-size:.7rem;color:var(--muted)}.month-work-crew{margin:0;font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.month-work-warnings{display:flex;flex-wrap:wrap;gap:.2rem}.month-work-warnings:empty{display:none}.month-work-warnings .staffing-warning{font-size:.68rem;padding:.1rem .2rem;margin:0;gap:.2rem}.month-work-warnings svg{width:13px;height:13px;flex:none}.schedule-month .calendar-commitment{gap:.15rem;padding:.4rem!important;margin:.3rem 0;font-size:.75rem}.schedule-month .calendar-commitment .calendar-job-header{margin:0}.schedule-month .calendar-commitment .calendar-job-header strong{font-size:.8rem}.schedule-month .calendar-commitment .commitment-key{font-size:.68rem}.schedule-month .calendar-commitment p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;margin:0}
+
+.schedule-month .month-work-summary h4,.schedule-month .calendar-job-header strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.work-remove-action{display:flex;justify-content:flex-end;margin-top:.25rem}.work-remove-action>.icon-action{color:#8a4141}.work-remove-confirm{width:100%;padding:.6rem;border:1px solid #b97575;border-radius:.4rem;font-size:.85rem}.work-remove-confirm p{margin:.25rem 0 .6rem}
+
+/* Job details use the shared card treatment for each distinct area. */
+.job-detail-cards .card{padding:20px;margin:14px 0;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:0}
+.job-detail-cards .card>h2:first-child{margin-top:0}.job-detail-cards .scope-heading h2{margin:0}.job-detail-cards .arrival-note{border-left:4px solid var(--gold)}.job-detail-cards .support-section[open]{padding-bottom:20px}.job-detail-cards .contract-date{margin-top:12px}.job-detail-cards .compact-contacts>.section-heading{margin-top:0}
+@media(max-width:640px){.job-detail-cards .card{padding:14px;margin:10px 0;border-radius:8px}.job-detail-cards .support-section[open]{padding-bottom:14px}}
+
+.job-planning-facts{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:8px 0}.job-planning-facts p{flex-basis:100%;margin:2px 0}.job-sort-note{margin:4px 0 10px}
+
+.job-assigned-leads{display:flex;flex-wrap:wrap;gap:5px}.lead-name-badge{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid;border-radius:6px;font-size:13px;font-weight:600;line-height:1.4}
+
+/* UI01 approved: one role-aware navigation, top on desktop and bottom on phones. */
+.app-shell{--app-nav-height:0px}
+.app-navigation{display:flex;align-items:stretch;gap:6px;padding:6px 20px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:40}
+.app-navigation>.app-nav-link,.app-nav-more{flex:1 1 0;min-width:0}
+.app-nav-link,.app-nav-more>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:8px;color:var(--forest);font-size:15px;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer}
+.app-nav-link svg,.app-nav-more>summary svg{flex-shrink:0}
+.app-nav-link[aria-current=page],.app-nav-more.current-section>summary{background:#e3eee6;box-shadow:inset 0 0 0 1px #9eb6a5;color:#163d28}
+.app-nav-link:hover,.app-nav-more>summary:hover{background:#eef3ef}
+.app-nav-link:focus-visible,.app-nav-more>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app-nav-more{position:relative}
+.app-nav-more>summary{list-style:none}
+.app-nav-more>summary::-webkit-details-marker{display:none}
+.app-more-menu{position:absolute;top:calc(100% + 8px);right:0;width:min(320px,calc(100vw - 24px));max-height:70dvh;overflow:auto;overscroll-behavior:contain;padding:8px;background:#fff;border:1px solid #a4b8aa;border-radius:10px;box-shadow:0 8px 24px #173e3226}
+.app-more-menu>p{margin:5px 10px 7px;color:var(--muted);font-size:13px;font-weight:600}
+.app-more-menu .app-nav-link{justify-content:flex-start;min-height:48px;margin:2px 0;font-size:16px}
+@media(max-width:767px){
+ .app-shell:has(.app-navigation){--app-nav-height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:var(--app-nav-height)}
+ .app-shell:has(.app-navigation)>main{padding-bottom:20px}
+ .app-navigation{position:fixed;left:0;right:0;bottom:0;max-width:1060px;margin:0 auto;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #adbdaf;border-bottom:0;box-shadow:0 -3px 14px #173e3214;gap:4px}
+ .app-navigation>.app-nav-link,.app-nav-more>summary{min-height:60px;flex-direction:column;gap:4px;font-size:14px;padding:6px 3px}
+ .app-more-menu{top:auto;bottom:calc(100% + 10px);max-height:calc(100dvh - var(--app-nav-height) - 24px)}
+ .app-shell:has(.app-navigation) .closet-module .touch-editor{bottom:var(--app-nav-height)}
+ .app-shell:has(.app-navigation) .closet-module .touch-editor .editor-body{max-height:min(48dvh,calc(100dvh - var(--app-nav-height) - 120px))}
+}
+@media print{.app-navigation{display:none!important}.app-shell{padding-bottom:0!important}}
+
+/* UI03 approved: name the existing edit actions; keep the same forms and authority. */
+.labelled-edit{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-height:44px}
+.labelled-edit svg{flex-shrink:0}
+.crew-row:has(.labelled-edit){flex-wrap:wrap;gap:6px}
+.crew-row:has(.labelled-edit)>.crew-line{flex:1 1 180px}
+.crew-row>.labelled-edit{flex:0 1 auto}
+.compact-contact-row:has(.labelled-edit){flex-wrap:wrap}
+.compact-contact-row:has(.labelled-edit)>.contact-identity{flex:1 1 180px}
+.compact-contact-row:has(.labelled-edit)>.contact-row-actions{max-width:none;flex-wrap:wrap;gap:4px}
+@media(max-width:640px){.compact-contact-row:has(.labelled-edit)>.contact-row-actions{flex-basis:100%;justify-content:flex-start}}
+
+/* Shared feedback beside existing employee save controls. */
+.save-feedback{margin:.5rem 0;color:#244a38;font-size:1rem;line-height:1.45;}
+.save-feedback-detail{display:block;margin-top:.25rem;color:#263d35;font-weight:400;}
+.save-feedback-error{color:#8a2d18;}
+@media print{.save-feedback{display:none;}}
+
+/* UI05: secondary job filters share one native, keyboard-accessible panel. */
+.job-filter-bar{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.job-filters{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.job-filters>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-height:48px;padding:10px 14px;cursor:pointer;list-style:none;color:var(--ink);font-size:16px}
+.job-filters>summary::-webkit-details-marker{display:none}
+.job-filters>summary::before{content:'\25B8';display:inline-block;transition:transform .15s}
+.job-filters[open]>summary::before{transform:rotate(90deg)}
+.job-filters>summary:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.job-filter-current{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:auto;font-size:14px}
+.job-filter-current>span{padding:3px 9px;border-radius:5px;background:#edf3ee;color:var(--forest)}
+.job-filter-options{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:0 14px 12px}
+.job-filter-options .schedule-nav{margin:0;flex-wrap:wrap}
+.job-filter-reset{min-height:48px}
+@media(max-width:479px){.job-filters{flex-basis:100%}.job-filter-current{margin-left:0}.job-filter-options>*{max-width:100%}}
+
+/* UI06: full schedule cards use the same direct actions as job details. */
+.calendar-quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.calendar-quick-actions .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:16px}
+@media print{.calendar-quick-actions{display:none}}

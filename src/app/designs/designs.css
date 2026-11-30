@@ -1,0 +1,41 @@
+.design-controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end;margin-block:1rem}.design-controls label{display:grid;gap:.25rem}.design-controls input,.design-controls select{max-width:100%;padding:.55rem}.design-message{padding:.75rem;background:#fff4d4;border:1px solid #bb9c4e;margin-block:1rem}.design-module-shell{max-width:1500px;margin:auto;padding:16px}.design-history{display:grid;gap:.65rem}.design-history article{padding:12px;border:1px solid #aab5be}.design-controls button{padding:.65rem}.design-readonly{background:#e8eef2;padding:.6rem}.design-difference{white-space:pre-wrap;overflow-wrap:anywhere}.design-preview{max-height:70vh;overflow:auto;border:1px solid #8796a4}.design-module-shell a{color:#153e64;text-decoration:underline}.closet-module [hidden]{display:none!important}.closet-module{--font-sans:Arial,sans-serif}.closet-module .project-name-field output{overflow-wrap:anywhere}
+@media print{.design-controls,.design-module-nav,.design-message,.design-readonly{display:none!important}.design-module-shell{padding:0}.closet-module .project-package{border:0}}
+.design-edit-surface{border:0;padding:0;margin:0;min-width:0}
+
+/* One Scheduling header, one design heading and one room chooser. */
+.design-module-shell{padding:0;max-width:1400px}
+.design-module-nav{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;margin-bottom:1rem;font-size:.95rem}
+.design-heading h1{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:.5rem 0}
+.design-heading h1 input{font:inherit;font-weight:700;color:inherit;width:100%;min-width:0;background:transparent;border:1px solid transparent;border-bottom-color:#9cad9f;border-radius:4px;padding:.35rem 0}
+.design-heading h1 input:hover,.design-heading h1 input:focus{background:#fff;border-color:#718d7b;padding-inline:.35rem}
+.design-heading p{margin:.4rem 0}
+.design-controls button,.design-job-context button{min-height:44px;font-size:.95rem;padding:.55rem .8rem}
+.design-controls label,.design-job-context label{font-size:.9rem}
+.design-controls input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;margin-right:.5rem;vertical-align:middle;accent-color:#28533f}
+.design-job-context{display:flex;align-items:end;flex-wrap:wrap;gap:.7rem;margin:1rem 0 1.4rem;padding:1rem;background:#edf2ee;border:1px solid #d1ddd4;border-radius:10px}
+.design-job-context label{display:grid;gap:.3rem;flex:1 1 220px;max-width:580px}
+.design-job-context select{width:100%;min-height:44px}
+.design-job-context a{padding:.6rem 0;font-size:.95rem}
+.design-secondary{margin:1rem 0}
+.design-secondary summary{cursor:pointer;font-weight:600;padding:.6rem 0}
+.closet-module.employee-designer{padding:0;max-width:none;margin:0;background:transparent;color:#172f24;--font-sans:Arial,sans-serif}
+.employee-designer .employee-room-bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.7rem;padding:1rem;border:1px solid #c9d5ce;border-radius:10px;background:#fff}
+.employee-room-bar>label{flex:1 1 240px;max-width:540px}
+.employee-room-bar .room-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.employee-room-bar select{width:100%;min-height:44px}
+.employee-room-bar .room-rename summary{cursor:pointer;min-height:44px;padding:.6rem .85rem;font-weight:600;border:1px solid #c9d5ce;border-radius:6px;background:#fff}
+.employee-room-bar .room-rename[open] .field{margin-top:.5rem}
+.employee-designer .eigsti-tabs{display:flex;flex-wrap:wrap;gap:.35rem;height:auto;overflow:visible;padding:.45rem;background:#e9efeb;position:static;margin:1rem 0;box-shadow:none}
+.employee-designer .eigsti-tabs button{flex:0 1 auto;min-height:44px;white-space:normal;padding:.6rem .85rem;font-size:.95rem}
+.employee-designer .employee-next{display:flex;justify-content:flex-end;padding:1rem 0}
+.employee-designer .project-details{margin:1rem 0}
+.employee-designer .project-details-heading{font-size:1rem;font-weight:700;padding:1rem}
+.employee-designer .document-details-note{padding:0 1rem;color:#40594b}
+.employee-designer .editor-toolbar{margin-top:1rem}
+.employee-designer :is(.eyebrow,label>span,.guided-intro p,.guided-step p,.room-shell-heading p,.use-specific-note,.guided-note,.proof){color:#425b4e}
+.employee-designer :is(input,select,textarea){color:#172f24;background-color:#fff;font-size:1rem}
+.employee-designer :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #a78037;outline-offset:3px}
+.closet-module .sheet-page :is(dt,.eyebrow){color:#425b4e}
+.closet-module .project-cover h1{overflow-wrap:anywhere;font-size:2rem}
+@media(max-width:650px){.design-job-context{padding:.75rem}.design-controls{align-items:stretch}.design-controls label{flex:1 1 100%}.employee-room-bar .room-actions{width:100%}.employee-designer .eigsti-tabs button{flex:1 1 40%}.employee-designer .editor-toolbar{display:grid;grid-template-columns:1fr}.design-heading h1 input{font-size:1.4rem}}
+@media print{body:has(.design-module-shell) :is(.app-header,.app-footer,.test-strip,.skip-link),.design-heading,.design-job-context,.design-secondary,.employee-room-bar,.eigsti-tabs{display:none!important}}

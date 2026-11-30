@@ -39,10 +39,12 @@ export function validateCreateJob(input: unknown): ValidJobInput {
 export type JobSummary = {
   id: string; customer_name: string; phone: string; phone_action: string;
   address: string; title: string; responsible_pm: string | null; lifecycle: string; priority?:number|null;
+  contract_signed_on?:string|null;scheduled_start_on?:string|null;assigned_work_count?:number;open_work_count?:number;
+  assigned_leads?:{id:string;name:string;color_hue:number}[];
 } & Partial<JobClassification>;
 export type JobsGateway = {
   createJob(input: ValidJobInput): Promise<JobSummary>;
-  listJobs(query: { responsiblePm?: string; limit: number; offset: number; rainDay?:boolean; filler?:boolean; archived?:boolean }): Promise<JobSummary[]>;
+  listJobs(query: { responsiblePm?: string; limit: number; offset: number; rainDay?:boolean; filler?:boolean; archived?:boolean;planning?:boolean }): Promise<JobSummary[]>;
 };
 
 export async function createJob(actor: Actor | null, input: unknown, gateway: JobsGateway) {
@@ -63,6 +65,6 @@ export async function listJobs(actor: Actor | null, query: { scope?: string; off
   if(!['active','archived'].includes(state))throw new AppError('invalid_input',400,'Choose active or archived jobs.');
   if(state==='archived')requirePm(actor);
   if(!['all','rain','filler','both'].includes(kind))throw new AppError('invalid_input',400,'Choose a job filter.');
-  return gateway.listJobs({ responsiblePm: scope === 'mine' && actor.roles.includes('pm') ? actor.id : undefined, limit: 50, offset,
+  return gateway.listJobs({ responsiblePm: scope === 'mine' && actor.roles.includes('pm') ? actor.id : undefined, limit: 50, offset,planning:true,
     ...(kind==='rain'||kind==='both'?{rainDay:true}:{}),...(kind==='filler'||kind==='both'?{filler:true}:{}),...(state==='archived'?{archived:true}:{}) });
 }

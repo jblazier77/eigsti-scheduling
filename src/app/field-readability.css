@@ -1,0 +1,28 @@
+/* UI02: readable working text without changing card spacing, drawings or print. */
+@media screen {
+ .app-shell{--muted:#46574b}
+
+ /* Month is an overview; its linked day view uses the full working sizes. */
+ .app-shell>main :is(p,label,legend,input,select,textarea,.schedule-line,.crew-line,.contact-phone,.contact-identity strong,.work-facts,.help-request-list span,.calendar-address,.calendar-phone):not(.schedule-month *):not(.closet-module *){
+  font-size:16px;
+  line-height:1.45;
+ }
+ .app-shell>main :is(.muted,small,.badge,.lead-name-badge,.contact-type,.scope-toggle,.staffing-warning,.staffing-notice,.attachment-name,.attachment-size,.schedule-notes>summary,.other-work-entry>summary,.work-more>summary,.work-options>summary):not(.schedule-month *):not(.closet-module *){
+  font-size:14px;
+  line-height:1.4;
+ }
+ .app-shell>main .muted:not(.schedule-month *):not(.closet-module *){color:var(--muted)}
+ .app-shell>main :is(.contact-phone,.work-facts,.crew-line,.calendar-address,.calendar-phone):not(.schedule-month *):not(.closet-module *){color:#3e5145}
+ .app-shell>main :is(.job-card>p,.job-card .job-planning-facts p,.job-overview>p):not(.schedule-month *):not(.closet-module *){font-size:16px;line-height:1.45}
+ .app-shell>main :is(.job-card>p.muted,.job-overview>.address):not(.schedule-month *):not(.closet-module *){color:#3e5145}
+
+ .app-shell>main :is(.job-card h2,.work-card-heading h3,.unified-work h3,.queue-details h3,.section-heading h2):not(.schedule-month *):not(.closet-module *){font-size:20px;line-height:1.3}
+ .app-shell>main :is(.calendar-work-details>h3,.calendar-job-header strong,.employee-row strong,.compact-contacts h3):not(.schedule-month *):not(.closet-module *){font-size:18px;line-height:1.35}
+ .app-shell>main .button:not(.schedule-month *):not(.closet-module *){font-size:16px;line-height:1.3;white-space:normal}
+ .app-shell>main :is(.staffing-warning,.staffing-notice):not(.schedule-month *):not(.closet-module *){color:#684b12}
+
+ /* Employee planning controls only. Preserve rendered/exported drawing typography. */
+ .app-shell .closet-module.employee-designer :is(p,label,input,select,textarea):not(.project-package *):not(.sheet-page *){font-size:16px;line-height:1.45}
+ .app-shell .closet-module.employee-designer :is(small,.guided-note,.muted,.text-muted-foreground):not(.project-package *):not(.sheet-page *){font-size:14px;line-height:1.4}
+ .app-shell .closet-module.employee-designer :is(.guided-note,.muted,.text-muted-foreground):not(.project-package *):not(.sheet-page *){color:#46574b}
+}
